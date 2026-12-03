@@ -1,0 +1,14 @@
+node_modules/
+.data/
+dist/
+coverage/
+*.log
+.env
+.DS_Store
+
+# derived text of private sources (npm run sources:extract)
+docs/sources/.text/
+
+# personal data (phone/email) — remove these two lines if the repo is private and you want them versioned
+docs/sources/*.pdf
+docs/sources/*.docx

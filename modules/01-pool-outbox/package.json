@@ -1,0 +1,35 @@
+{
+  "name": "@emp/m01-pool-outbox",
+  "version": "0.1.0",
+  "private": true,
+  "description": "M01 · Пул соединений, транзакции и Transactional Outbox (STAR 1 / DC3)",
+  "scripts": {
+    "repro": "tsx scripts/scenario.ts --flow=legacy --scenario=slow",
+    "repro:fixed": "tsx scripts/scenario.ts --flow=outbox --scenario=slow",
+    "chaos": "tsx scripts/scenario.ts --flow=outbox --scenario=outage",
+    "dev": "tsx src/main.ts",
+    "ladder": "tsx scripts/ladder.ts",
+    "harness": "jest test/t00",
+    "test": "jest",
+    "t1": "jest test/t01",
+    "t2": "jest test/t02",
+    "t3": "jest test/t03",
+    "t4": "jest test/t04",
+    "t5": "jest test/t05",
+    "t6": "jest test/t06",
+    "t7": "jest test/t07",
+    "t8": "jest test/t08",
+    "t9": "jest test/t09",
+    "t10": "jest test/t10",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@emp/fake-providers": "*",
+    "express": "^5.1.0",
+    "pg": "^8.16.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/pg": "^8.15.0"
+  }
+}

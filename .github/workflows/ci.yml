@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.7-pg18
+        env:
+          POSTGRES_USER: emp
+          POSTGRES_PASSWORD: emp
+          POSTGRES_DB: emp
+        ports:
+          - 54329:5432
+        options: >-
+          --health-cmd "pg_isready -U emp -d emp"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgres://emp:emp@127.0.0.1:54329/emp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      # environment + bug reproduction: must always be green
+      - run: npm run test:harness
+      # learner ladder: informational, red until the steps are solved
+      - name: M01 ladder (informational)
+        run: npm run m1:ladder
+        continue-on-error: true

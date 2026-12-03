@@ -1,0 +1,10 @@
+{
+  "name": "@emp/algo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Daily algorithms & engineering live coding (curriculum/ALGO_TRACK.md)",
+  "scripts": {
+    "test": "jest",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

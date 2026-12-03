@@ -1,0 +1,37 @@
+{
+  "name": "engineering-mastery-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Одна сквозная production-like песочница для прокачки от Junior до Senior/Staff/Principal по реальным кейсам Docplanner, Binance и Mews.",
+  "workspaces": [
+    "packages/*",
+    "modules/*",
+    "tracks/*"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "db:start": "node scripts/db.mjs start",
+    "db:stop": "node scripts/db.mjs stop",
+    "db:status": "node scripts/db.mjs status",
+    "db:reset": "node scripts/db.mjs reset",
+    "sources:extract": "node scripts/extract-sources.mjs",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test:harness": "npm run harness --workspaces --if-present",
+    "m1:repro": "npm run repro --workspace @emp/m01-pool-outbox",
+    "m1:ladder": "npm run ladder --workspace @emp/m01-pool-outbox",
+    "algo": "npm run test --workspace @emp/algo --"
+  },
+  "devDependencies": {
+    "@swc/core": "^1.15.0",
+    "@swc/jest": "^0.2.39",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.0.0",
+    "embedded-postgres": "18.7.0-beta.19",
+    "jest": "^30.0.0",
+    "pg": "^8.16.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

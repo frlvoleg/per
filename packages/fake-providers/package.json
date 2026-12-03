@@ -1,0 +1,13 @@
+{
+  "name": "@emp/fake-providers",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Deterministic local fakes of external providers (payments/SMS now; STT/LLM in AI modules).",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "test": "jest",
+    "harness": "jest",
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

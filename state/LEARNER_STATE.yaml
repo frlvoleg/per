@@ -1,0 +1,68 @@
+# Живой трекер прогресса. Обновляет агент после каждой завершённой ступени (правило AGENTS.md §4.6).
+# Точечные правки; структуру не менять. Даты — YYYY-MM-DD.
+version: 1
+
+learner:
+  name: Oleh
+  goal: "Interview-ready Senior → Staff/Principal/CTO по собственному опыту (Docplanner, Binance, Mews)"
+  start_profile: "JS/React — понимаю; Node.js, PostgreSQL, бэкенд, DevOps, AI — практически с нуля; гуманитарный склад ума"
+  learns_best: "Сначала целая картина (аналогия → схема → под капотом → код), потом лестница практики как Лего; 30–45 мин; начало — видимый баг, конец — видимый результат"
+  languages: { explanations: ru, code: en, interview: en }
+
+current:
+  module: M01
+  step: S0            # следующий шаг: S0 = «увидеть баг», далее T1…T10, FINAL, INTERVIEW
+  session_plan: 1     # номер сессии из таблицы в TASKS.md текущего модуля
+
+modules:
+  M01:
+    title: "Пул, транзакции и Transactional Outbox"
+    path: modules/01-pool-outbox
+    cases: [STAR 1, DC3, Design A]
+    status: in_progress   # not_started | in_progress | done
+    lecture: ready
+    steps:                # status: todo | in_progress | done
+      S0:  { title: "Увидеть баг (npm run repro)",           status: todo, done_at: null }
+      T1:  { title: "Счётчики пула",                         status: todo, done_at: null, hints_used: 0, assisted: false }
+      T2:  { title: "Кто держит соединение",                 status: todo, done_at: null, hints_used: 0, assisted: false }
+      T3:  { title: "Таймаут на вызов провайдера",           status: todo, done_at: null, hints_used: 0, assisted: false }
+      T4:  { title: "withTransaction без утечек",            status: todo, done_at: null, hints_used: 0, assisted: false }
+      T5:  { title: "Короткая транзакция + outbox",          status: todo, done_at: null, hints_used: 0, assisted: false }
+      T6:  { title: "claimJobs: SKIP LOCKED + аренда",       status: todo, done_at: null, hints_used: 0, assisted: false }
+      T7:  { title: "Воркер вне транзакции",                 status: todo, done_at: null, hints_used: 0, assisted: false }
+      T8:  { title: "Ретраи: backoff + jitter + dead",       status: todo, done_at: null, hints_used: 0, assisted: false }
+      T9:  { title: "Ключ идемпотентности у провайдера",     status: todo, done_at: null, hints_used: 0, assisted: false }
+      T10: { title: "Idempotency-Key на API",                status: todo, done_at: null, hints_used: 0, assisted: false }
+      FINAL: { title: "repro:fixed + chaos все [OK]",        status: todo, done_at: null }
+    interview: { case_defense: null, design: null, english: null, date: null }   # 0–3 по рубрике INTERVIEW_CHECK.md
+  # M02…M14 добавляются при развёртывании модуля (см. curriculum/ROADMAP.md)
+
+algo:
+  next: A01
+  solved: []          # - { id: A01, date: 2026-12-04, score: 6, hints: 1 }
+  review_queue: []    # - { id: A01, due: 2026-12-07 }
+
+# Слабые места: что не «щёлкнуло», чем подтверждено, что делать дальше.
+weak_spots: []        # - { topic: "SKIP LOCKED", evidence: "T6: 3 подсказки", since: 2026-12-05, next_action: "A-задача + повтор §5.10" }
+
+# Готовность по темам: 0 — не знаю, 1 — узнаю на слух, 2 — объясню с опорой, 3 — сделаю руками и объясню, 4 — защищу на Staff+, 5 — учу других.
+# Стартовые значения — оценка по профилю; агент уточняет их по результатам ступеней и интервью.
+readiness:
+  frontend_highload: 2         # React, рендеринг, память, воркеры
+  backend_nodejs_api: 0        # Node.js, Express/NestJS, REST/GraphQL
+  postgresql: 0                # транзакции, блокировки, индексы, планы
+  reliability_patterns: 0      # outbox, идемпотентность, ретраи, аренды
+  applied_ai: 0                # RAG, STT/LLM, tool calling, evals, cost
+  devops_observability: 0      # Docker, CI, k6, OTel, профилирование
+  algorithms_livecoding: 1
+  system_design: 0
+  staff_principal_cto: 0       # trade-offs, границы, стоимость, влияние
+  english_spoken_defense: 1
+
+streak:
+  current: 0
+  best: 0
+  last_session: null
+
+# Дневной лог: одна строка на сессию.
+log: []               # - { date: 2026-12-04, minutes: 40, module: M01, done: [S0, T1], clicked: "pool = окошки", hard: "waitingCount" }
